@@ -4,7 +4,6 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getDirectoryData } from "../../lib/airtable";
 import { getBrandPageProfile } from "../../lib/brand-page";
 import { placesForEntity } from "../../lib/content";
-import { normalizeBrandDescriptionForPage } from "../../lib/rich-text";
 import { indexablePath } from "../../lib/routes";
 
 export async function getStaticPaths() {
@@ -13,7 +12,6 @@ export async function getStaticPaths() {
 }
 
 const { entity, places } = Astro.props;
-const descriptionBlocks = normalizeBrandDescriptionForPage(entity.description);
 const profile = getBrandPageProfile(entity, places);
 const featuredPlaces = places.slice(0, 6);
 ---
@@ -64,32 +62,6 @@ const featuredPlaces = places.slice(0, 6);
 
     <section class="container-page grid gap-10 py-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
       <div class="min-w-0">
-        {
-          descriptionBlocks.length > 0 ? (
-            <article class="border-y border-line py-10">
-              {descriptionBlocks.map((block) => {
-                if (block.type === "h2") {
-                  return <h2 class="max-w-4xl font-display text-4xl font-semibold leading-tight text-ink sm:text-5xl">{block.text}</h2>;
-                }
-                if (block.type === "h3") {
-                  return <h3 class="mt-10 max-w-3xl font-display text-3xl font-semibold leading-tight text-ink">{block.text}</h3>;
-                }
-                if (block.type === "h4") {
-                  return <h4 class="mt-8 max-w-3xl text-xl font-semibold leading-snug text-ink">{block.text}</h4>;
-                }
-                return <p class="mt-5 max-w-3xl text-lg leading-8 text-muted">{block.text}</p>;
-              })}
-            </article>
-          ) : (
-            <article class="border-y border-line py-10">
-              <h2 class="font-display text-4xl font-semibold leading-tight text-ink">About {entity.name}</h2>
-              <p class="mt-5 max-w-3xl text-lg leading-8 text-muted">
-                Explore {entity.name} outlets in Singapore, with halal certification details and nearby locations from the Halal Crowd directory.
-              </p>
-            </article>
-          )
-        }
-
         <section class="py-12">
         <div class="flex flex-wrap items-end justify-between gap-4">
           <div>

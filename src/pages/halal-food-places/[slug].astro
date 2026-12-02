@@ -38,7 +38,7 @@ const jsonLd = {
 };
 ---
 
-<BaseLayout title={place.name} description={place.description || `${place.name}, ${place.status}, in Singapore.`}>
+<BaseLayout title={place.name} description={`${place.name}, ${place.status}, in Singapore.`}>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <article data-pagefind-body data-pagefind-meta={`place:${place.name}, brand:${brand?.name ?? ""}, neighbourhood:${neighbourhood?.name ?? ""}, category:${place.category}, mrt:${mrt?.name ?? ""}, mall:${mall?.name ?? ""}`}>
     <section class="container-page grid gap-10 py-12 lg:grid-cols-[0.95fr_1.05fr]">
@@ -52,7 +52,6 @@ const jsonLd = {
           {place.status && <span class="rounded-full bg-sage px-4 py-2 text-sm font-semibold text-halal">{place.status}</span>}
           {place.certificationNumber && <span class="rounded-full border border-line px-4 py-2 text-sm font-semibold text-muted">{place.certificationNumber}</span>}
         </div>
-        {place.description && <p class="mt-8 max-w-3xl text-lg leading-8 text-muted">{place.description}</p>}
         <dl class="mt-10 grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2">
           {[
             ["Address", place.address],
