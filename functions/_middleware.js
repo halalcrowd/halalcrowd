@@ -8,14 +8,18 @@ const INDEXED_PATH_PREFIXES = [
 
 export function lowercaseRedirectUrl(requestUrl) {
   const url = new URL(requestUrl);
-  if (!INDEXED_PATH_PREFIXES.some((prefix) => url.pathname.startsWith(prefix))) return null;
+  const lowercasePath = url.pathname.toLowerCase();
+  const isLegacyFoodPlacesPath = lowercasePath.startsWith("/food-places/");
+  const isIndexedPath = INDEXED_PATH_PREFIXES.some((prefix) => lowercasePath.startsWith(prefix));
+  if (!isLegacyFoodPlacesPath && !isIndexedPath) return null;
 
-  let canonicalPath = url.pathname.toLowerCase();
+  let canonicalPath = isLegacyFoodPlacesPath
+    ? lowercasePath.replace(/^\/food-places\//, "/halal-food-places/")
+    : lowercasePath;
   const lastSegment = canonicalPath.split("/").pop() ?? "";
   if (!canonicalPath.endsWith("/") && !lastSegment.includes(".")) {
     canonicalPath = `${canonicalPath}/`;
   }
-
   if (url.pathname === canonicalPath) return null;
 
   url.pathname = canonicalPath;

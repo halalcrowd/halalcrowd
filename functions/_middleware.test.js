@@ -23,6 +23,11 @@ describe("lowercase path middleware", () => {
     );
   });
 
+  it("redirects legacy food place URLs to the current route", () => {
+    expect(lowercaseRedirectUrl("https://halalcrowd.sg/food-places/Jollibee-100-Jurong-West?ref=gsc")).toBe(
+      "https://halalcrowd.sg/halal-food-places/jollibee-100-jurong-west/?ref=gsc"
+    );
+  });
   it("leaves lowercase indexed URLs and unrelated assets alone", () => {
     expect(lowercaseRedirectUrl("https://halalcrowd.sg/halal-food-places/kfc-lentor-modern/")).toBeNull();
     expect(lowercaseRedirectUrl("https://halalcrowd.sg/brands/mcdonalds/")).toBeNull();
